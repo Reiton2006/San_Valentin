@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>San Valentín</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: #f7cdd5;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+    position: relative;
+  }
+
+  h2 {
+    margin-bottom: 20px;
+    text-align: center;
+  }
+
+  .card {
+    width: 340px;
+    height: 240px;
+    border-radius: 20px;
+    background-image: url("fondo.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    box-sizing: border-box;
+    border: none;
+    margin-bottom: 60px;
+  }
+
+  .buttons {
+    width: 340px;
+    display: flex;
+    justify-content: flex-start;
+    height: 60px;
+  }
+
+  button {
+    width: 100px;
+    height: 40px;
+    border: none;
+    border-radius: 20px;
+    font-size: 16px;
+    cursor: pointer;
+    text-align: center;
+    line-height: 40px;
+    position: relative;
+  }
+
+  #yes {
+    background: #ff4d6d;
+    color: white;
+  }
+
+  #no {
+    background: #ddd;
+    position: fixed; /* relativo a toda la pantalla */
+    width: 100px;
+    height: 40px;
+    transition: left 0.15s ease, top 0.15s ease;
+  }
+</style>
+</head>
+<body>
+
+<h2> Queridísima Chuchi,
+¿Quieres ser mi San Valentín? 💖</h2>
+
+<div class="card"></div>
+
+<div class="buttons">
+  <button id="yes" onclick="alert('YIPPEEE, Tu Bubulino está muy feliz :D')">Sí</button>
+</div>
+
+<button id="no">No</button> <!-- botón “No” fuera de .buttons -->
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+
+// Posición inicial del botón "No" más a la derecha
+const yesRect = yesBtn.getBoundingClientRect();
+const offsetX = 250; // distancia horizontal desde “Sí” (ajústalo)
+noBtn.style.left = Math.min(yesRect.left + offsetX, window.innerWidth - noBtn.offsetWidth - 10) + "px";
+noBtn.style.top = yesRect.top + "px";
+
+// Movimiento del botón "No" dentro de la pantalla
+noBtn.addEventListener("mousemove", (e) => {
+  const btnRect = noBtn.getBoundingClientRect();
+  const safeDistance = 100;
+
+  const maxX = window.innerWidth - btnRect.width;
+  const maxY = window.innerHeight - btnRect.height;
+
+  let x, y;
+  do {
+    x = Math.random() * maxX;
+    y = Math.random() * maxY;
+
+    const btnX = x + btnRect.width / 2;
+    const btnY = y + btnRect.height / 2;
+    var distance = Math.hypot(btnX - e.clientX, btnY - e.clientY);
+  } while (distance < safeDistance);
+
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+});
+</script>
+
+</body>
+</html>
